@@ -6,14 +6,56 @@
                 "image": [
                     "https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-171461-product-image-duke-250"
                 ],
-                "link": "https://www.ktm.com/en-in/models/naked/ktm-250-duke"
+                "link": "https://www.ktm.com/en-in/models/naked/ktm-250-duke",
+                "details": {
+                    "engine": "248.8 cc, Single Cylinder, 4-Stroke, Liquid Cooled",
+                    "power": "30 hp @ 9000 rpm",
+                    "torque": "24 Nm @ 7500 rpm",
+                    "transmission": "6-Speed",
+                    "brakes": "Front: Disc, Rear: Disc",
+                    "tyres": "Front: 110/70 R17, Rear: 150/60 R17"
+                },
+                "Price": "₹ 2,49,000"
             },
             {
                 "title":"KTM 390 DUKE",
                 "image": [
                     "https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-171462-product-image-duke-390"
                 ],
-                "link": "https://www.ktm.com/en-in/models/naked/ktm-390-duke"
+                "link": "https://www.ktm.com/en-in/models/naked/ktm-390-duke",
+                "details": {
+                    "engine": "373.2 cc, Single Cylinder, 4-Stroke, Liquid Cooled",
+                    "power": "44 hp @ 9000 rpm",
+                    "torque": "37 Nm @ 7000 rpm",
+                    "transmission": "6-Speed",
+                    "brakes": "Front: Disc, Rear: Disc",
+                    "tyres": "Front: 110/70 R17, Rear: 150/60 R17"
+                },
+                "Price": "₹ 3,49,000"
+            },
+            {
+                "title":"PUMATECH Men's Water-Resistant Hooded Jacket",
+                "image":["https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/635024/01/fnd/IND/fmt/png/PUMATECH-Men's-Water-Resistant-Hooded-Jacket"],
+                "link":"https://in.puma.com/in/en/pd/pumatech-mens-water-resistant-hooded-jacket/635024?size=0130&swatch=01&utm_source=GGL-PLA&utm_medium=PLA&utm_campaign=PLA_GGL_IN_SHOPPING_agency_1000067495857508873&gad_source=1&gad_campaignid=22321895199&gbraid=0AAAAADiCiZcDarZ7ZEzjJ36T984Ib_ywg&gclid=CjwKCAiAoL_YBhAnEiwADSU8Euz_YEeR5wDqbzCS47XrpDELtRvisrfJZiEoe5pTrRPBEy_eeDXoWRoCT0MQAvD_BwE",
+                "details": {
+                    "fabric": "Water-Resistant",
+                    "hood": "Hooded",
+                    "Style": "635024_01",
+                    "Color":"PUMA Black"
+                },
+                "Price": "₹9,999"
+            },
+            {
+                "title":"PUMATECH Men's Full-Zip Hoodie",
+                "image":["https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/694490/36/fnd/IND/fmt/png/PUMATECH-Men's-Full-Zip-Hoodie"],
+                "link":"https://in.puma.com/in/en/pd/pumatech-mens-full-zip-hoodie/694490?size=0130&swatch=36&utm_source=GGL-PLA&utm_medium=PLA&utm_campaign=PLA_GGL_IN_SHOPPING_agency_1000067495857508873&gad_source=1&gad_campaignid=22321895199&gbraid=0AAAAADiCiZcDarZ7ZEzjJ36T984Ib_ywg&gclid=CjwKCAiAoL_YBhAnEiwADSU8EuVfYDP4uTgiTGwkQyxFL91smRXuhlu3wUZLMaEO04k9i7_cNkLN4hoCNXYQAvD_BwE",
+                "details": {
+                    "fabric": "Cotton Blend",
+                    "hood": "Hooded",
+                    "Style": "694490_36",
+                    "Color":"PUMA Black"
+                },
+                "Price": "₹3,179"
             }
         ]
     }

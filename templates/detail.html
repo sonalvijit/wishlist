@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.get('title', 'Wishlist item') }} · Wishboard{% endblock %}
+{% block content %}
+{% set image = entry.get('image', []) %}
+{% set image_url = image[0] if image is sequence and image is not string and image else image if image is string else '' %}
+<a class="back-link" href="{{ url_for('home', item=item_id) }}"><span aria-hidden="true">←</span> Back to wishlist</a>
+<article class="detail-card">
+  <div class="detail-image-wrap">
+    {% if image_url %}<img class="detail-image" src="{{ image_url }}" alt="{{ entry.get('title', 'Wishlist item') }}">
+    {% else %}<div class="image-placeholder detail-placeholder"><span>W</span></div>{% endif %}
+    <span class="image-badge">WISHLIST PICK</span>
+  </div>
+  <div class="detail-info">
+    <p class="eyebrow">SOMETHING TO LOOK FORWARD TO</p>
+    <h1>{{ entry.get('title', 'Untitled item') }}</h1>
+    {% if entry.get('Price') or entry.get('price') %}<p class="detail-price">{{ entry.get('Price', entry.get('price')) }}</p>{% endif %}
+    <div class="detail-divider"></div>
+    <p class="detail-label">A LITTLE MORE ABOUT IT</p>
+    {% if entry.get('details') %}
+    <dl class="spec-list">
+      {% for label, value in entry.get('details', {}).items() %}
+      <div class="spec-row"><dt>{{ label|replace('_', ' ')|title }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% else %}<p class="detail-copy">A favourite you’ve saved for a future day. Keep it here until the moment feels right.</p>{% endif %}
+    {% if entry.get('link') %}<a class="shop-button" href="{{ entry.get('link') }}" target="_blank" rel="noopener noreferrer">Explore this item <span aria-hidden="true">↗</span></a>{% endif %}
+    <a class="detail-back" href="{{ url_for('home') }}">← &nbsp; Your wishlist</a>
+  </div>
+</article>
+{% endblock %}

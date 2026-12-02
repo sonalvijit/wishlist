@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Wishlist · Wishboard{% endblock %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">YOUR COLLECTION</p>
+  <h1>Things worth wishing for<span class="period">.</span></h1>
+  <p class="intro-copy">A home for the things you have your eye on.</p>
+  <span class="count-pill">{{ entries|length }} {{ 'item' if entries|length == 1 else 'items' }}</span>
+</section>
+{% if entries %}
+<section class="wishlist-grid" aria-label="Wishlist items">
+  {% for entry in entries %}
+  {% set image = entry.get('image', []) %}
+  {% set image_url = image[0] if image is sequence and image is not string and image else image if image is string else '' %}
+  <a class="wish-card" href="{{ url_for('item_detail', item_id=loop.index0) }}" data-item-id="{{ loop.index0 }}">
+    <div class="card-image-wrap">
+      {% if image_url %}<img class="card-image" src="{{ image_url }}" alt="{{ entry.get('title', 'Wishlist item') }}" loading="lazy">
+      {% else %}<div class="image-placeholder"><span>W</span></div>{% endif %}
+      <span class="image-badge">WISHLIST PICK</span>
+    </div>
+    <div class="card-info">
+      <div><p class="card-kicker">ON YOUR WISHLIST</p><h2>{{ entry.get('title', 'Untitled item') }}</h2>{% if entry.get('Price') or entry.get('price') %}<p class="card-price">{{ entry.get('Price', entry.get('price')) }}</p>{% endif %}</div>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+{% else %}
+<section class="empty-state"><span class="empty-icon" aria-hidden="true">✳</span><h2>Your wishlist is waiting</h2><p>Add entries to <code>sample.json</code> and they’ll show up here.</p></section>
+{% endif %}
+<div class="modal-backdrop{% if selected_entry %} is-open{% endif %}" id="item-backdrop" {% if selected_entry %}aria-hidden="false"{% else %}aria-hidden="true"{% endif %}>
+  {% if selected_entry %}
+  {% set selected_image = selected_entry.get('image', []) %}
+  {% set selected_image_url = selected_image[0] if selected_image is sequence and selected_image is not string and selected_image else selected_image if selected_image is string else '' %}
+  <section class="detail-card modal-card" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <button class="modal-close" type="button" aria-label="Close item details" data-close-modal>×</button>
+    <div class="detail-image-wrap">
+      {% if selected_image_url %}<img class="detail-image" src="{{ selected_image_url }}" alt="{{ selected_entry.get('title', 'Wishlist item') }}">
+      {% else %}<div class="image-placeholder detail-placeholder"><span>W</span></div>{% endif %}
+      <span class="image-badge">WISHLIST PICK</span>
+    </div>
+    <div class="detail-info">
+      <p class="eyebrow">SOMETHING TO LOOK FORWARD TO</p>
+      <h2 id="modal-title">{{ selected_entry.get('title', 'Untitled item') }}</h2>
+      {% if selected_entry.get('Price') or selected_entry.get('price') %}<p class="detail-price">{{ selected_entry.get('Price', selected_entry.get('price')) }}</p>{% endif %}
+      <div class="detail-divider"></div>
+      <p class="detail-label">A LITTLE MORE ABOUT IT</p>
+      {% if selected_entry.get('details') %}
+      <dl class="spec-list">
+        {% for label, value in selected_entry.get('details', {}).items() %}
+        <div class="spec-row"><dt>{{ label|replace('_', ' ')|title }}</dt><dd>{{ value }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% else %}<p class="detail-copy">A favourite you’ve saved for a future day. Keep it here until the moment feels right.</p>{% endif %}
+      {% if selected_entry.get('link') %}<a class="shop-button" href="{{ selected_entry.get('link') }}" target="_blank" rel="noopener noreferrer">Explore this item <span aria-hidden="true">↗</span></a>{% endif %}
+      <button class="detail-back modal-back-button" type="button" data-close-modal>← &nbsp; Your wishlist</button>
+    </div>
+  </section>
+  {% endif %}
+</div>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+{% endblock %}

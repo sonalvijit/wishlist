@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc" id="theme-color-meta">
+  <title>{% block title %}Wishlist{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img id="wishlist-logo" src="{{ url_for('static', filename='wishlist.png') }}" alt="Wishlist Logo"/>WISHLIST
+    </a>
+    <div class="header-actions">
+      <span class="header-note">A little collection of things to dream about</span>
+      <button class="theme-toggle" type="button" aria-label="Switch to pitch dark theme" title="Switch theme" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Pitch dark</span>
+      </button>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">Made for your someday list <span aria-hidden="true">✳</span></footer>
+</body>
+</html>

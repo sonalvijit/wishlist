@@ -1,0 +1,20 @@
+[
+    {
+        "entries": [
+            {
+                "title": "KTM 250 DUKE",
+                "image": [
+                    "https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-171461-product-image-duke-250"
+                ],
+                "link": "https://www.ktm.com/en-in/models/naked/ktm-250-duke"
+            },
+            {
+                "title":"KTM 390 DUKE",
+                "image": [
+                    "https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-171462-product-image-duke-390"
+                ],
+                "link": "https://www.ktm.com/en-in/models/naked/ktm-390-duke"
+            }
+        ]
+    }
+]

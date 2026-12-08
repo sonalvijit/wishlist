@@ -4,7 +4,7 @@
             {
                 "title": "KTM 250 DUKE",
                 "image": [
-                    "https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-171461-product-image-duke-250"
+                    "./static/imgs/Duke-250.webp"
                 ],
                 "link": "https://www.ktm.com/en-in/models/naked/ktm-250-duke",
                 "details": {
@@ -20,7 +20,7 @@
             {
                 "title":"KTM 390 DUKE",
                 "image": [
-                    "https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-171462-product-image-duke-390"
+                    "./static/imgs/Duke-390.svg"
                 ],
                 "link": "https://www.ktm.com/en-in/models/naked/ktm-390-duke",
                 "details": {
@@ -56,6 +56,28 @@
                     "Color":"PUMA Black"
                 },
                 "Price": "₹3,179"
+            },{
+                "title": "Samsung Galaxy Z Flip 7",
+                "image": [
+                    "./static/imgs/z_flip_7.jpg"
+                ],
+                "link": "https://www.samsung.com/in/smartphones/galaxy-z-flip7/",
+                "details": {
+                    "Storage": "256 GB",
+                    "RAM": "12 GB"
+                },
+                "Price": "₹ 109999.00"
+            },{
+                "title": "Samsung Galaxy Z Fold 7",
+                "image": [
+                    "./static/imgs/z_fold_7.png"
+                ],
+                "link": "https://www.samsung.com/in/smartphones/galaxy-z-fold7/",
+                "details": {
+                    "Storage": "256 GB",
+                    "RAM": "12 GB"
+                },
+                "Price": " ₹ 174999.00"
             }
         ]
     }

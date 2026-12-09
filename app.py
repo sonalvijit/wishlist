@@ -4,6 +4,7 @@ import json
 import os
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from dotenv import load_dotenv
 
 from flask import Flask, abort, render_template, request
 
@@ -77,4 +78,6 @@ def item_detail(item_id):
 
 
 if __name__ == "__main__":
+    load_dotenv()
+    print(os.environ.get("FLASK_DEBUG"))
     app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

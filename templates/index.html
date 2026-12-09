@@ -5,7 +5,10 @@
   <p class="eyebrow">YOUR COLLECTION</p>
   <h1>Things worth wishing for<span class="period">.</span></h1>
   <p class="intro-copy">A home for the things you have your eye on.</p>
-  <span class="count-pill">{{ entries|length }} {{ 'item' if entries|length == 1 else 'items' }}</span>
+  <div class="intro-summary">
+    <span class="count-pill">{{ entries|length }} {{ 'item' if entries|length == 1 else 'items' }}</span>
+    <div class="total-card"><span class="total-label">WISHLIST GRAND TOTAL</span><strong>₹ {{ total_price }}</strong></div>
+  </div>
 </section>
 {% if entries %}
 <section class="wishlist-grid" aria-label="Wishlist items">
@@ -31,11 +34,14 @@
 <div class="modal-backdrop{% if selected_entry %} is-open{% endif %}" id="item-backdrop" {% if selected_entry %}aria-hidden="false"{% else %}aria-hidden="true"{% endif %}>
   {% if selected_entry %}
   {% set selected_image = selected_entry.get('image', []) %}
-  {% set selected_image_url = selected_image[0] if selected_image is sequence and selected_image is not string and selected_image else selected_image if selected_image is string else '' %}
+  {% set selected_images = selected_image if selected_image is sequence and selected_image is not string else [selected_image] if selected_image else [] %}
   <section class="detail-card modal-card" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
     <button class="modal-close" type="button" aria-label="Close item details" data-close-modal>×</button>
-    <div class="detail-image-wrap">
-      {% if selected_image_url %}<img class="detail-image" src="{{ selected_image_url }}" alt="{{ selected_entry.get('title', 'Wishlist item') }}">
+    <div class="detail-image-wrap" data-image-gallery>
+      {% if selected_images %}<div class="detail-image-track" tabindex="0" aria-label="Images of {{ selected_entry.get('title', 'Wishlist item') }}">
+        {% for image_url in selected_images %}<img class="detail-image" src="{{ image_url }}" alt="{{ selected_entry.get('title', 'Wishlist item') }} — image {{ loop.index }}" {% if loop.first %}loading="eager"{% else %}loading="lazy"{% endif %}>{% endfor %}
+      </div>
+      {% if selected_images|length > 1 %}<button class="gallery-control gallery-prev" type="button" aria-label="Previous image" data-gallery-prev>‹</button><button class="gallery-control gallery-next" type="button" aria-label="Next image" data-gallery-next>›</button><span class="gallery-count" aria-live="polite" data-gallery-count>1 / {{ selected_images|length }}</span>{% endif %}
       {% else %}<div class="image-placeholder detail-placeholder"><span>W</span></div>{% endif %}
       <span class="image-badge">WISHLIST PICK</span>
     </div>

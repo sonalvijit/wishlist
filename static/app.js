@@ -1,4 +1,26 @@
 (() => {
+  function initGalleries(root = document) {
+    root.querySelectorAll('[data-image-gallery]').forEach((gallery) => {
+      if (gallery.dataset.galleryReady) return;
+      gallery.dataset.galleryReady = 'true';
+      const track = gallery.querySelector('.detail-image-track');
+      const images = track ? [...track.querySelectorAll('.detail-image')] : [];
+      const counter = gallery.querySelector('[data-gallery-count]');
+      if (!track || images.length < 2) return;
+      const update = () => {
+        const index = Math.min(images.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+        if (counter) counter.textContent = `${index + 1} / ${images.length}`;
+      };
+      gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
+      gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
+      track.addEventListener('scroll', update, { passive: true });
+      track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') { event.preventDefault(); track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }); }
+      });
+    });
+  }
+  initGalleries();
   const backdrop = document.getElementById('item-backdrop');
   if (!backdrop) return;
 
@@ -45,6 +67,7 @@
         const back = detail.querySelector('.detail-back');
         if (back) { back.removeAttribute('href'); back.setAttribute('type', 'button'); back.dataset.closeModal = ''; back.classList.add('modal-back-button'); }
         backdrop.append(detail);
+        initGalleries(detail);
         backdrop.classList.add('is-open');
         backdrop.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');

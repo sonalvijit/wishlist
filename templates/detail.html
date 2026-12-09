@@ -2,11 +2,14 @@
 {% block title %}{{ entry.get('title', 'Wishlist item') }} · Wishboard{% endblock %}
 {% block content %}
 {% set image = entry.get('image', []) %}
-{% set image_url = image[0] if image is sequence and image is not string and image else image if image is string else '' %}
+{% set images = image if image is sequence and image is not string else [image] if image else [] %}
 <a class="back-link" href="{{ url_for('home', item=item_id) }}"><span aria-hidden="true">←</span> Back to wishlist</a>
 <article class="detail-card">
-  <div class="detail-image-wrap">
-    {% if image_url %}<img class="detail-image" src="{{ image_url }}" alt="{{ entry.get('title', 'Wishlist item') }}">
+  <div class="detail-image-wrap" data-image-gallery>
+    {% if images %}<div class="detail-image-track" tabindex="0" aria-label="Images of {{ entry.get('title', 'Wishlist item') }}">
+      {% for image_url in images %}<img class="detail-image" src="{{ image_url }}" alt="{{ entry.get('title', 'Wishlist item') }} — image {{ loop.index }}" {% if loop.first %}loading="eager"{% else %}loading="lazy"{% endif %}>{% endfor %}
+    </div>
+    {% if images|length > 1 %}<button class="gallery-control gallery-prev" type="button" aria-label="Previous image" data-gallery-prev>‹</button><button class="gallery-control gallery-next" type="button" aria-label="Next image" data-gallery-next>›</button><span class="gallery-count" aria-live="polite" data-gallery-count>1 / {{ images|length }}</span>{% endif %}
     {% else %}<div class="image-placeholder detail-placeholder"><span>W</span></div>{% endif %}
     <span class="image-badge">WISHLIST PICK</span>
   </div>
@@ -27,4 +30,5 @@
     <a class="detail-back" href="{{ url_for('home') }}">← &nbsp; Your wishlist</a>
   </div>
 </article>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
 {% endblock %}

@@ -63,7 +63,10 @@
             },{
                 "title": "Samsung Galaxy Z Flip 7",
                 "image": [
-                    "./static/imgs/z_flip_7.jpg"
+                    "./static/imgs/z_flip_7.jpg",
+                    "./static/imgs/0912202609.png",
+                    "./static/imgs/0912202610.png",
+                    "./static/imgs/0912202611.png"
                 ],
                 "link": "https://www.samsung.com/in/smartphones/galaxy-z-flip7/",
                 "details": {
@@ -75,7 +78,12 @@
             },{
                 "title": "Samsung Galaxy Z Fold 7",
                 "image": [
-                    "./static/imgs/z_fold_7.png"
+                    "./static/imgs/z_fold_7.png",
+                    "./static/imgs/0912202604.png",
+                    "./static/imgs/0912202605.png",
+                    "./static/imgs/0912202606.png",
+                    "./static/imgs/0912202607.png",
+                    "./static/imgs/0912202608.png"
                 ],
                 "link": "https://www.samsung.com/in/smartphones/galaxy-z-fold7/",
                 "details": {
@@ -98,6 +106,20 @@
                 },
                 "Price": "₹ 77999.00 ",
                 "numeric_price": 77999
+            },{
+                "title": "Canon PowerShot SD1000 (Digital IXUS 70)",
+                "image": [
+                    "./static/imgs/1112202601.jpg",
+                    "./static/imgs/1112202602.jpg",
+                    "./static/imgs/1112202603.jpg"
+                ],
+                "link": "https://www.amazon.in/dp/B000NK8EWI?lv=shuf&channelId=500&plpRedirect=mhFallback&th=1",
+                "details": {
+                    "Aspect Ratio": "4:3",
+                    "Photo Sensor Technology": "CCD"
+                },
+                "Price": "39,404.93",
+                "numeric_price": 39404.93
             }
         ]
     }
